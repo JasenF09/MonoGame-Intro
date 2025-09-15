@@ -35,7 +35,7 @@ namespace MonoGame_Intro
             if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
                 Exit();
 
-            // TODO: Add your update logic here
+            // TODO: Add your update logic here -please
 
             base.Update(gameTime);
         }
