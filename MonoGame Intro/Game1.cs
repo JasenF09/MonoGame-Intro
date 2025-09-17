@@ -1,6 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using System;
 
 
 namespace MonoGame_Intro
@@ -11,10 +12,11 @@ namespace MonoGame_Intro
         private SpriteBatch _spriteBatch;
         private Texture2D _logo;
         private Texture2D _food;
-        private int xPos = 100;
-        private int yPos = 100;
+        private int xPos;
+        private int yPos;
         private int _foodxPos;
         private int _foodyPos;
+        Random rnd = new Random();
 
         public Game1()
         {
@@ -23,8 +25,10 @@ namespace MonoGame_Intro
             IsMouseVisible = true;
             _graphics.PreferredBackBufferWidth = 1200;
             _graphics.PreferredBackBufferHeight = 1000;
-            _foodxPos = 100;
-            _foodyPos = 100;
+            xPos = _graphics.PreferredBackBufferWidth / 2;
+            yPos = _graphics.PreferredBackBufferHeight / 2;
+            _foodxPos = rnd.Next(0,_graphics.PreferredBackBufferWidth);
+            _foodyPos = rnd.Next(-500,_graphics.PreferredBackBufferHeight);
         }
 
         protected override void Initialize()
