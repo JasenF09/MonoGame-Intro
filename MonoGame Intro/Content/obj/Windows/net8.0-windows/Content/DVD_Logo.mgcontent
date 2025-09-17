@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PipelineBuildEvent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
   <SourceFile>C:/Users/14FlorinJ/source/repos/MonoGame Intro/MonoGame Intro/Content/DVD_Logo.png</SourceFile>
-  <SourceTime>2025-09-15T11:43:15.2944365+01:00</SourceTime>
+  <SourceTime>2025-09-17T10:32:16.5781402+01:00</SourceTime>
   <DestFile>C:/Users/14FlorinJ/source/repos/MonoGame Intro/MonoGame Intro/Content/bin/Windows/Content/DVD_Logo.xnb</DestFile>
-  <DestTime>2025-09-15T12:10:00.1914085+01:00</DestTime>
+  <DestTime>2025-09-17T10:35:02.5518081+01:00</DestTime>
   <Importer>TextureImporter</Importer>
   <ImporterTime>2025-06-02T11:31:02+01:00</ImporterTime>
   <Processor>TextureProcessor</Processor>
