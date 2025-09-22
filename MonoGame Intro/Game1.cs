@@ -17,6 +17,7 @@ namespace MonoGame_Intro
         private int _foodxPos;
         private int _foodyPos;
         private float elapsedTime;
+        private Rectangle _logoHB,_foodHB;
         Random rnd = new Random();
 
         public Game1()
@@ -82,24 +83,20 @@ namespace MonoGame_Intro
                 }
             }
 
-            Rectangle _logoHB = new Rectangle(xPos, yPos,_logo.Width,_logo.Height);
-            Rectangle _foodHB = new Rectangle(_foodxPos,_foodyPos,_food.Width,_food.Height);
+            _logoHB = new Rectangle(xPos, yPos,_logo.Width,_logo.Height);
+            _foodHB = new Rectangle(_foodxPos,_foodyPos,_food.Width,_food.Height);
 
             elapsedTime += (float)gameTime.ElapsedGameTime.TotalSeconds;
 
-            if (elapsedTime >= 2f)
+            if (elapsedTime >= 3f || _logoHB.Intersects(_foodHB))
             {
-                _foodxPos = rnd.Next(0, 1000);
+                _foodxPos = rnd.Next(0, 900);
                 _foodyPos = rnd.Next(0, 900);
                 elapsedTime = 0;
             }
+            _logoHB.X = xPos;
+            _logoHB.Y = yPos;
 
-            if(_logoHB.Intersects(_foodHB))
-            {
-                _foodxPos = rnd.Next(0,1000);
-                _foodyPos = rnd.Next(0,900);
-                elapsedTime = 0;
-            }
             base.Update(gameTime);
         }
 
@@ -109,8 +106,8 @@ namespace MonoGame_Intro
 
             // TODO: Add your drawing code here
             _spriteBatch.Begin();
-            _spriteBatch.Draw(_logo, new Rectangle(xPos,yPos,_logo.Width,_logo.Height),Color.White);
-            _spriteBatch.Draw(_food, new Rectangle(_foodxPos, _foodyPos, _food.Width, _food.Height), Color.Crimson);
+            _spriteBatch.Draw(_logo,_logoHB,Color.White);
+            _spriteBatch.Draw(_food,_foodHB, Color.Crimson);
             
 
 
