@@ -1,6 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using SharpDX.DirectWrite;
 using System;
 
 
@@ -16,9 +17,12 @@ namespace MonoGame_Intro
         private int yPos;
         private int _foodxPos;
         private int _foodyPos;
+        private int score = 0;
         private float elapsedTime;
-        private Rectangle _logoHB,_foodHB;
-        Random rnd = new Random();
+        private Rectangle _logoHB, _foodHB;
+        private Random rnd = new Random();
+        private SpriteFont _font;
+        private Vector2 _fontPos = new Vector2(20,20);
 
         public Game1()
         {
@@ -29,8 +33,8 @@ namespace MonoGame_Intro
             _graphics.PreferredBackBufferHeight = 1000;
             xPos = _graphics.PreferredBackBufferWidth / 2;
             yPos = _graphics.PreferredBackBufferHeight / 2;
-            _foodxPos = rnd.Next(0,_graphics.PreferredBackBufferWidth);
-            _foodyPos = rnd.Next(0,_graphics.PreferredBackBufferHeight);
+            _foodxPos = rnd.Next(0, _graphics.PreferredBackBufferWidth);
+            _foodyPos = rnd.Next(0, _graphics.PreferredBackBufferHeight);
         }
 
         protected override void Initialize()
@@ -75,16 +79,16 @@ namespace MonoGame_Intro
                     yPos -= 5;
                 }
             }
-            if (Keyboard.GetState ().IsKeyDown(Keys.S))
+            if (Keyboard.GetState().IsKeyDown(Keys.S))
             {
-                if(yPos + _logo.Height < _graphics.PreferredBackBufferHeight)
+                if (yPos + _logo.Height < _graphics.PreferredBackBufferHeight)
                 {
                     yPos += 5;
                 }
             }
 
-            _logoHB = new Rectangle(xPos, yPos,_logo.Width,_logo.Height);
-            _foodHB = new Rectangle(_foodxPos,_foodyPos,_food.Width,_food.Height);
+            _logoHB = new Rectangle(xPos, yPos, _logo.Width, _logo.Height);
+            _foodHB = new Rectangle(_foodxPos, _foodyPos, _food.Width, _food.Height);
 
             elapsedTime += (float)gameTime.ElapsedGameTime.TotalSeconds;
 
@@ -92,6 +96,7 @@ namespace MonoGame_Intro
             {
                 _foodxPos = rnd.Next(0, 900);
                 _foodyPos = rnd.Next(0, 900);
+                score++;
                 elapsedTime = 0;
             }
             _logoHB.X = xPos;
@@ -102,13 +107,15 @@ namespace MonoGame_Intro
 
         protected override void Draw(GameTime gameTime)
         {
-            GraphicsDevice.Clear(Color.Green);
+            GraphicsDevice.Clear(Color.WhiteSmoke);
 
             // TODO: Add your drawing code here
             _spriteBatch.Begin();
-            _spriteBatch.Draw(_logo,_logoHB,Color.White);
-            _spriteBatch.Draw(_food,_foodHB, Color.Crimson);
+            _spriteBatch.Draw(_logo, _logoHB, Color.White);
+            _spriteBatch.Draw(_food, _foodHB, Color.Crimson);
+            _spriteBatch.DrawString(_font,$"\rScore = {score} {elapsedTime}", _fontPos, Color.Black);
             
+
 
 
             _spriteBatch.End();
